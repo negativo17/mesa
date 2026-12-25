@@ -493,7 +493,7 @@ rewrite_wrap_file rustc-hash
   -Dgallium-rusticl=true \
 %endif
   -Dvulkan-drivers=%{?vulkan_drivers} \
-  -Dvulkan-layers=device-select,overlay,screenshot \
+  -Dvulkan-layers=device-select,overlay,screenshot,vram-report-limit \
 %if 0%{?with_radeonsi}
   -Damdgpu-virtio=true \
 %endif
@@ -763,6 +763,8 @@ ln -s libGLX_mesa.so.0 %{buildroot}%{_libdir}/libGLX_system.so.0
 %{_bindir}/mesa-screenshot-control.py
 %{_libdir}/libVkLayer_MESA_screenshot.so
 %{_datadir}/vulkan/explicit_layer.d/VkLayer_MESA_screenshot.json
+%{_libdir}/libVkLayer_MESA_vram_report_limit.so
+%{_datadir}/vulkan/explicit_layer.d/VkLayer_MESA_vram_report_limit.json
 %if 0%{?with_virtio}
 %{_libdir}/libvulkan_virtio.so
 %{_datadir}/vulkan/icd.d/virtio_icd.*.json
