@@ -500,6 +500,9 @@ rewrite_wrap_file rustc-hash
 %if 0%{?with_freedreno}
   -Dfreedreno-kmds=msm,virtio \
 %endif
+%if 0%{?with_panfrost}
+  -Dpanfrost-virtio=true \
+%endif
   -Dgles1=enabled \
   -Dgles2=enabled \
   -Dopengl=true \
